@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pill Tracker">
+<title>Pill Tracker</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    background: #f2f2f7;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: env(safe-area-inset-top, 20px) 20px env(safe-area-inset-bottom, 20px);
+    padding-top: max(env(safe-area-inset-top), 20px);
+  }
+
+  header {
+    width: 100%;
+    max-width: 390px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 4px 20px;
+  }
+
+  header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1c1c1e;
+    letter-spacing: -0.4px;
+  }
+
+  .history-btn {
+    background: #ffffff;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #007aff;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+    transition: opacity 0.15s;
+  }
+  .history-btn:active { opacity: 0.6; }
+
+  .main-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 390px;
+    gap: 24px;
+    padding-bottom: 60px;
+  }
+
+  .status-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 24px 28px;
+    width: 100%;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    text-align: center;
+  }
+
+  .status-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #8e8e93;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+
+  .last-taken {
+    font-size: 17px;
+    font-weight: 600;
+    color: #1c1c1e;
+  }
+
+  .time-ago {
+    font-size: 14px;
+    color: #8e8e93;
+    margin-top: 4px;
+  }
+
+  .pill-btn {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: #34c759;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 6px 24px rgba(52,199,89,0.35);
+    transition: transform 0.1s, box-shadow 0.1s;
+    -webkit-user-select: none;
+  }
+  .pill-btn:active {
+    transform: scale(0.95);
+    box-shadow: 0 2px 10px rgba(52,199,89,0.3);
+  }
+
+  .pill-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pill-btn-label {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.2px;
+  }
+
+  /* Overlay — full-screen faux modal backdrop using normal flow */
+  .overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 100;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: max(env(safe-area-inset-bottom), 20px);
+  }
+  .overlay.active { display: flex; }
+
+  .sheet {
+    background: #f2f2f7;
+    border-radius: 20px 20px 0 0;
+    width: 100%;
+    max-width: 480px;
+    padding: 28px 20px 12px;
+    animation: slideUp 0.25s ease;
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(100px); opacity: 0; }
+    to   { transform: translateY(0);     opacity: 1; }
+  }
+
+  .sheet-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1c1c1e;
+    margin-bottom: 6px;
+  }
+
+  .sheet-subtitle {
+    font-size: 14px;
+    color: #8e8e93;
+    margin-bottom: 20px;
+  }
+
+  .sheet-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .btn-confirm {
+    background: #34c759;
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    padding: 16px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .btn-confirm:active { opacity: 0.75; }
+
+  .btn-cancel {
+    background: #ffffff;
+    color: #ff3b30;
+    border: none;
+    border-radius: 14px;
+    padding: 16px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s;
+    margin-bottom: 8px;
+  }
+  .btn-cancel:active { opacity: 0.6; }
+
+  /* History overlay */
+  .history-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 100;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: max(env(safe-area-inset-bottom), 20px);
+  }
+  .history-overlay.active { display: flex; }
+
+  .history-sheet {
+    background: #f2f2f7;
+    border-radius: 20px 20px 0 0;
+    width: 100%;
+    max-width: 480px;
+    padding: 28px 20px 12px;
+    animation: slideUp 0.25s ease;
+    max-height: 70vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .history-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1c1c1e;
+  }
+
+  .close-btn {
+    background: #e5e5ea;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+    color: #3c3c43;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+  }
+  .close-btn:active { opacity: 0.6; }
+
+  .history-list {
+    overflow-y: auto;
+    flex: 1;
+  }
+
+  .history-item {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .history-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #34c759;
+    flex-shrink: 0;
+  }
+
+  .history-info { flex: 1; }
+
+  .history-date {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1c1c1e;
+  }
+
+  .history-time {
+    font-size: 13px;
+    color: #8e8e93;
+    margin-top: 1px;
+  }
+
+  .history-index {
+    font-size: 13px;
+    color: #c7c7cc;
+    font-weight: 500;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #8e8e93;
+    font-size: 15px;
+  }
+
+  .close-row {
+    padding-top: 8px;
+    padding-bottom: 4px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>💊 Pill Tracker</h1>
+  <button class="history-btn" onclick="openHistory()">History</button>
+</header>
+
+<div class="main-area">
+  <div class="status-card">
+    <div class="status-label">Last taken</div>
+    <div class="last-taken" id="last-taken">—</div>
+    <div class="time-ago" id="time-ago"></div>
+  </div>
+
+  <button class="pill-btn" onclick="openConfirm()">
+    <span class="pill-icon">
+      <svg width="96" height="48" viewBox="0 0 96 48" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="pill-body" cx="50%" cy="40%" r="55%" fx="50%" fy="30%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="60%" stop-color="#e8e8ec"/>
+            <stop offset="100%" stop-color="#c8c8d0"/>
+          </radialGradient>
+          <radialGradient id="pill-shine" cx="50%" cy="20%" r="60%" fx="50%" fy="10%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="pill-shadow" x="-10%" y="-10%" width="120%" height="140%">
+            <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="rgba(0,0,0,0.28)"/>
+          </filter>
+          <clipPath id="pill-clip">
+            <rect x="2" y="2" width="92" height="44" rx="22" ry="22"/>
+          </clipPath>
+        </defs>
+        <!-- pill body -->
+        <rect x="2" y="2" width="92" height="44" rx="22" ry="22" fill="url(#pill-body)" filter="url(#pill-shadow)"/>
+        <!-- center seam line -->
+        <line x1="48" y1="5" x2="48" y2="43" stroke="#b0b0ba" stroke-width="1" clip-path="url(#pill-clip)"/>
+        <!-- shine highlight -->
+        <ellipse cx="48" cy="14" rx="30" ry="9" fill="url(#pill-shine)" clip-path="url(#pill-clip)"/>
+      </svg>
+    </span>
+    <span class="pill-btn-label">Pill Taken</span>
+  </button>
+</div>
+
+<!-- Confirm overlay -->
+<div class="overlay" id="confirm-overlay">
+  <div class="sheet">
+    <div class="sheet-title">Confirm pill taken</div>
+    <div class="sheet-subtitle">Did you just take your pill?</div>
+    <div class="sheet-actions">
+      <button class="btn-confirm" onclick="confirmPill()">Yes, I took it</button>
+      <button class="btn-cancel" onclick="closeConfirm()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- History overlay -->
+<div class="history-overlay" id="history-overlay">
+  <div class="history-sheet">
+    <div class="history-header">
+      <div class="history-title">Last 8 entries</div>
+      <button class="close-btn" onclick="closeHistory()">✕</button>
+    </div>
+    <div class="history-list" id="history-list"></div>
+    <div class="close-row">
+      <button class="btn-cancel" onclick="closeHistory()" style="color:#007aff">Done</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = 'pill_log';
+
+  function getLog() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+    catch { return []; }
+  }
+
+  function saveLog(log) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(log));
+  }
+
+  function formatDate(ts) {
+    const d = new Date(ts);
+    return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+  }
+
+  function formatTime(ts) {
+    const d = new Date(ts);
+    return d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+  }
+
+  function timeAgo(ts) {
+    const diff = Date.now() - ts;
+    const mins = Math.floor(diff / 60000);
+    const hrs = Math.floor(mins / 60);
+    const days = Math.floor(hrs / 24);
+    if (mins < 1) return 'just now';
+    if (mins < 60) return `${mins}m ago`;
+    if (hrs < 24) return `${hrs}h ${mins % 60}m ago`;
+    return `${days}d ago`;
+  }
+
+  function updateStatus() {
+    const log = getLog();
+    const el = document.getElementById('last-taken');
+    const ta = document.getElementById('time-ago');
+    if (!log.length) {
+      el.textContent = '—';
+      ta.textContent = '';
+      return;
+    }
+    const latest = log[0];
+    el.textContent = formatDate(latest) + ' at ' + formatTime(latest);
+    ta.textContent = timeAgo(latest);
+  }
+
+  function openConfirm() {
+    document.getElementById('confirm-overlay').classList.add('active');
+  }
+
+  function closeConfirm() {
+    document.getElementById('confirm-overlay').classList.remove('active');
+  }
+
+  function confirmPill() {
+    const log = getLog();
+    log.unshift(Date.now());
+    saveLog(log);
+    closeConfirm();
+    updateStatus();
+  }
+
+  function openHistory() {
+    const log = getLog();
+    const list = document.getElementById('history-list');
+    const recent = log.slice(0, 8);
+    if (!recent.length) {
+      list.innerHTML = '<div class="empty-state">No entries yet.<br>Tap "Pill Taken" to get started.</div>';
+    } else {
+      list.innerHTML = recent.map((ts, i) => `
+        <div class="history-item">
+          <div class="history-dot"></div>
+          <div class="history-info">
+            <div class="history-date">${formatDate(ts)}</div>
+            <div class="history-time">${formatTime(ts)}</div>
+          </div>
+          <div class="history-index">#${i + 1}</div>
+        </div>
+      `).join('');
+    }
+    document.getElementById('history-overlay').classList.add('active');
+  }
+
+  function closeHistory() {
+    document.getElementById('history-overlay').classList.remove('active');
+  }
+
+  document.getElementById('confirm-overlay').addEventListener('click', function(e) {
+    if (e.target === this) closeConfirm();
+  });
+  document.getElementById('history-overlay').addEventListener('click', function(e) {
+    if (e.target === this) closeHistory();
+  });
+
+  setInterval(updateStatus, 60000);
+  updateStatus();
+</script>
+</body>
+</html>
