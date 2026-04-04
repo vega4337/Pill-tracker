@@ -31,8 +31,6 @@
     padding: 12px 4px 20px;
   }
 
-  .header-left { display: flex; align-items: center; gap: 8px; }
-
   header h1 {
     font-size: 22px;
     font-weight: 700;
@@ -40,23 +38,22 @@
     letter-spacing: -0.4px;
   }
 
+  /* Style button: just a pill preview icon + tiny caret */
   .pill-style-btn {
     background: #ffffff;
     border: none;
     border-radius: 20px;
-    padding: 8px 14px;
-    font-size: 13px;
-    font-weight: 600;
-    color: #8e8e93;
+    padding: 6px 10px 6px 8px;
     cursor: pointer;
     box-shadow: 0 1px 3px rgba(0,0,0,0.12);
     transition: opacity 0.15s;
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
   }
   .pill-style-btn:active { opacity: 0.6; }
-  .pill-style-btn .caret { font-size: 10px; }
+  .pill-style-btn .caret { font-size: 9px; color: #c7c7cc; line-height: 1; }
+  #style-btn-icon { display: flex; align-items: center; }
 
   .history-btn {
     background: #ffffff;
@@ -92,82 +89,50 @@
     box-shadow: 0 1px 3px rgba(0,0,0,0.08);
     text-align: center;
   }
-
-  .status-label {
-    font-size: 13px;
-    font-weight: 500;
-    color: #8e8e93;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin-bottom: 8px;
-  }
-
-  .last-taken { font-size: 17px; font-weight: 600; color: #1c1c1e; }
-  .time-ago { font-size: 14px; color: #8e8e93; margin-top: 4px; }
+  .status-label { font-size: 13px; font-weight: 500; color: #8e8e93; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+  .last-taken   { font-size: 17px; font-weight: 600; color: #1c1c1e; }
+  .time-ago     { font-size: 14px; color: #8e8e93; margin-top: 4px; }
 
   .pill-btn {
-    width: 200px;
-    height: 200px;
-    border-radius: 50%;
-    background: #34c759;
-    border: none;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: #34c759; border: none; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
     box-shadow: 0 6px 24px rgba(52,199,89,0.35);
     transition: transform 0.1s, box-shadow 0.1s;
     -webkit-user-select: none;
   }
   .pill-btn:active { transform: scale(0.95); box-shadow: 0 2px 10px rgba(52,199,89,0.3); }
-
   .pill-icon { display: flex; align-items: center; justify-content: center; }
+  .pill-btn-label { font-size: 18px; font-weight: 700; color: #ffffff; letter-spacing: -0.2px; }
 
-  .pill-btn-label {
-    font-size: 18px;
-    font-weight: 700;
-    color: #ffffff;
-    letter-spacing: -0.2px;
-  }
-
+  /* Overlays */
   .overlay, .history-overlay, .style-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.4);
-    z-index: 100;
-    align-items: flex-end;
-    justify-content: center;
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.4); z-index: 100;
+    align-items: flex-end; justify-content: center;
     padding-bottom: max(env(safe-area-inset-bottom), 20px);
   }
   .overlay.active, .history-overlay.active, .style-overlay.active { display: flex; }
 
   .sheet, .history-sheet, .style-sheet {
-    background: #f2f2f7;
-    border-radius: 20px 20px 0 0;
-    width: 100%;
-    max-width: 480px;
-    padding: 28px 20px 12px;
+    background: #f2f2f7; border-radius: 20px 20px 0 0;
+    width: 100%; max-width: 480px; padding: 28px 20px 12px;
     animation: slideUp 0.25s ease;
   }
-
   @keyframes slideUp {
     from { transform: translateY(100px); opacity: 0; }
     to   { transform: translateY(0); opacity: 1; }
   }
 
-  .sheet-title { font-size: 20px; font-weight: 700; color: #1c1c1e; margin-bottom: 6px; }
+  .sheet-title    { font-size: 20px; font-weight: 700; color: #1c1c1e; margin-bottom: 6px; }
   .sheet-subtitle { font-size: 14px; color: #8e8e93; margin-bottom: 20px; }
-  .sheet-actions { display: flex; flex-direction: column; gap: 10px; }
+  .sheet-actions  { display: flex; flex-direction: column; gap: 10px; }
 
   .btn-confirm {
     background: #34c759; color: #fff; border: none; border-radius: 14px;
     padding: 16px; font-size: 17px; font-weight: 600; cursor: pointer; transition: opacity 0.15s;
   }
   .btn-confirm:active { opacity: 0.75; }
-
   .btn-cancel {
     background: #ffffff; color: #ff3b30; border: none; border-radius: 14px;
     padding: 16px; font-size: 17px; font-weight: 600; cursor: pointer;
@@ -176,48 +141,49 @@
   .btn-cancel:active { opacity: 0.6; }
 
   .history-sheet { max-height: 70vh; display: flex; flex-direction: column; }
-
   .history-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-  .history-title { font-size: 20px; font-weight: 700; color: #1c1c1e; }
-
+  .history-title  { font-size: 20px; font-weight: 700; color: #1c1c1e; }
   .close-btn {
     background: #e5e5ea; border: none; border-radius: 50%; width: 30px; height: 30px;
     font-size: 16px; color: #3c3c43; cursor: pointer;
     display: flex; align-items: center; justify-content: center; font-weight: 600;
   }
   .close-btn:active { opacity: 0.6; }
-
   .history-list { overflow-y: auto; flex: 1; }
-
   .history-item {
     background: #ffffff; border-radius: 14px; padding: 14px 16px;
     margin-bottom: 8px; display: flex; align-items: center; gap: 14px;
   }
-  .history-dot { width: 10px; height: 10px; border-radius: 50%; background: #34c759; flex-shrink: 0; }
-  .history-info { flex: 1; }
-  .history-date { font-size: 15px; font-weight: 600; color: #1c1c1e; }
-  .history-time { font-size: 13px; color: #8e8e93; margin-top: 1px; }
+  .history-dot   { width: 10px; height: 10px; border-radius: 50%; background: #34c759; flex-shrink: 0; }
+  .history-info  { flex: 1; }
+  .history-date  { font-size: 15px; font-weight: 600; color: #1c1c1e; }
+  .history-time  { font-size: 13px; color: #8e8e93; margin-top: 1px; }
   .history-index { font-size: 13px; color: #c7c7cc; font-weight: 500; }
+  .empty-state   { text-align: center; padding: 40px 20px; color: #8e8e93; font-size: 15px; }
+  .close-row     { padding-top: 8px; padding-bottom: 4px; }
 
-  .empty-state { text-align: center; padding: 40px 20px; color: #8e8e93; font-size: 15px; }
-  .close-row { padding-top: 8px; padding-bottom: 4px; }
-
+  /* Style picker — grid of icon tiles */
   .style-sheet-title { font-size: 20px; font-weight: 700; color: #1c1c1e; margin-bottom: 16px; }
-  .style-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
-
-  .style-option {
-    background: #ffffff; border: 2px solid transparent; border-radius: 16px;
-    padding: 14px 16px; display: flex; align-items: center; gap: 16px;
-    cursor: pointer; transition: border-color 0.15s;
+  .style-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
   }
-  .style-option.selected { border-color: #34c759; }
-  .style-option:active { opacity: 0.7; }
-  .style-option-preview { width: 68px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .style-option-info { flex: 1; }
-  .style-option-name { font-size: 15px; font-weight: 600; color: #1c1c1e; }
-  .style-option-desc { font-size: 13px; color: #8e8e93; margin-top: 2px; }
-  .style-check { font-size: 18px; color: #34c759; opacity: 0; transition: opacity 0.15s; }
-  .style-option.selected .style-check { opacity: 1; }
+  .style-tile {
+    background: #ffffff;
+    border: 2px solid transparent;
+    border-radius: 14px;
+    padding: 12px 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.15s;
+    aspect-ratio: 1;
+  }
+  .style-tile.selected { border-color: #34c759; }
+  .style-tile:active   { opacity: 0.7; }
 
   #confetti-canvas {
     position: fixed; top: 0; left: 0; width: 100%; height: 100%;
@@ -230,13 +196,11 @@
 <canvas id="confetti-canvas"></canvas>
 
 <header>
-  <div class="header-left">
-    <button class="pill-style-btn" onclick="openStylePicker()">
-      <span id="style-btn-label">Style</span>
-      <span class="caret">▼</span>
-    </button>
-  </div>
-  <h1>💊 Pill Tracker</h1>
+  <button class="pill-style-btn" onclick="openStylePicker()">
+    <span id="style-btn-icon"></span>
+    <span class="caret">▼</span>
+  </button>
+  <h1>Pill Tracker</h1>
   <button class="history-btn" onclick="openHistory()">History</button>
 </header>
 
@@ -244,7 +208,7 @@
   <div class="status-card">
     <div class="status-label">Last taken</div>
     <div class="last-taken" id="last-taken">—</div>
-    <div class="time-ago" id="time-ago"></div>
+    <div class="time-ago"   id="time-ago"></div>
   </div>
 
   <button class="pill-btn" onclick="openConfirm()">
@@ -260,7 +224,7 @@
     <div class="sheet-subtitle">Did you just take your pill?</div>
     <div class="sheet-actions">
       <button class="btn-confirm" onclick="confirmPill()">Yes, I took it</button>
-      <button class="btn-cancel" onclick="closeConfirm()">Cancel</button>
+      <button class="btn-cancel"  onclick="closeConfirm()">Cancel</button>
     </div>
   </div>
 </div>
@@ -282,8 +246,8 @@
 <!-- Style picker overlay -->
 <div class="style-overlay" id="style-overlay">
   <div class="style-sheet">
-    <div class="style-sheet-title">Choose your pill style</div>
-    <div class="style-options" id="style-options"></div>
+    <div class="style-sheet-title">Pick your pill</div>
+    <div class="style-grid" id="style-grid"></div>
     <div class="close-row">
       <button class="btn-cancel" onclick="closeStylePicker()" style="color:#007aff">Done</button>
     </div>
@@ -294,256 +258,301 @@
 const STORAGE_KEY = 'pill_log';
 const STYLE_KEY   = 'pill_style';
 
+/* ─────────────────────────────────────────────
+   PILL STYLE DEFINITIONS
+   Each has:
+     id       – unique key
+     big(id)  – SVG for the main green button (96×56 canvas)
+     thumb(id)– SVG for the selector tile & header button (40×24 canvas)
+───────────────────────────────────────────── */
 const PILL_STYLES = [
-  {
-    id: 'oval-shiny',
-    name: 'Oval shiny',
-    desc: 'White glossy oval with seam',
-    svg: (w, h, id) => `<svg width="${w}" height="${h}" viewBox="0 0 96 48" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <radialGradient id="pb-${id}" cx="50%" cy="40%" r="55%" fx="50%" fy="30%">
-          <stop offset="0%" stop-color="#ffffff"/>
-          <stop offset="60%" stop-color="#e8e8ec"/>
-          <stop offset="100%" stop-color="#c8c8d0"/>
-        </radialGradient>
-        <radialGradient id="ps-${id}" cx="50%" cy="20%" r="60%" fx="50%" fy="10%">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
-          <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-        </radialGradient>
-        <filter id="pf-${id}"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="rgba(0,0,0,0.28)"/></filter>
-        <clipPath id="pc-${id}"><rect x="2" y="2" width="92" height="44" rx="22" ry="22"/></clipPath>
-      </defs>
-      <rect x="2" y="2" width="92" height="44" rx="22" ry="22" fill="url(#pb-${id})" filter="url(#pf-${id})"/>
-      <line x1="48" y1="5" x2="48" y2="43" stroke="#b0b0ba" stroke-width="1" clip-path="url(#pc-${id})"/>
-      <ellipse cx="48" cy="14" rx="30" ry="9" fill="url(#ps-${id})" clip-path="url(#pc-${id})"/>
-    </svg>`
-  },
-  {
-    id: 'round-plain',
-    name: 'Round plain',
-    desc: 'Simple flat white tablet',
-    svg: (w, h, id) => `<svg width="${w}" height="${h}" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <radialGradient id="pb-${id}" cx="42%" cy="35%" r="58%">
-          <stop offset="0%" stop-color="#ffffff"/>
-          <stop offset="70%" stop-color="#ebebef"/>
-          <stop offset="100%" stop-color="#d0d0d8"/>
-        </radialGradient>
-        <filter id="pf-${id}"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="rgba(0,0,0,0.25)"/></filter>
-        <clipPath id="pc-${id}"><circle cx="32" cy="32" r="29"/></clipPath>
-      </defs>
-      <circle cx="32" cy="32" r="29" fill="url(#pb-${id})" filter="url(#pf-${id})"/>
-      <line x1="32" y1="6" x2="32" y2="58" stroke="#c0c0c8" stroke-width="1.2" clip-path="url(#pc-${id})"/>
-      <ellipse cx="32" cy="18" rx="18" ry="8" fill="rgba(255,255,255,0.6)" clip-path="url(#pc-${id})"/>
-    </svg>`
-  },
-  {
-    id: 'capsule',
-    name: 'Capsule',
-    desc: 'Two-tone red & white capsule',
-    svg: (w, h, id) => `<svg width="${w}" height="${h}" viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="pb-${id}" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#ff6b6b"/>
-          <stop offset="100%" stop-color="#cc2222"/>
-        </linearGradient>
-        <linearGradient id="pw-${id}" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#ffffff"/>
-          <stop offset="100%" stop-color="#ddddee"/>
-        </linearGradient>
-        <filter id="pf-${id}"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="rgba(0,0,0,0.28)"/></filter>
-        <clipPath id="pc-${id}"><rect x="2" y="2" width="96" height="40" rx="20" ry="20"/></clipPath>
-      </defs>
-      <rect x="2" y="2" width="96" height="40" rx="20" ry="20" fill="url(#pb-${id})" filter="url(#pf-${id})"/>
-      <rect x="50" y="2" width="48" height="40" fill="url(#pw-${id})" clip-path="url(#pc-${id})"/>
-      <line x1="50" y1="2" x2="50" y2="42" stroke="rgba(0,0,0,0.12)" stroke-width="1"/>
-      <ellipse cx="26" cy="14" rx="16" ry="6" fill="rgba(255,255,255,0.3)" clip-path="url(#pc-${id})"/>
-      <ellipse cx="74" cy="14" rx="16" ry="6" fill="rgba(255,255,255,0.55)" clip-path="url(#pc-${id})"/>
-    </svg>`
-  },
-  {
-    id: 'gel',
-    name: 'Liquid gel',
-    desc: 'Translucent soft-gel capsule',
-    svg: (w, h, id) => `<svg width="${w}" height="${h}" viewBox="0 0 96 48" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <radialGradient id="pb-${id}" cx="50%" cy="50%" r="55%" fx="40%" fy="30%">
-          <stop offset="0%" stop-color="#e8f4ff" stop-opacity="0.95"/>
-          <stop offset="45%" stop-color="#c8dff8" stop-opacity="0.9"/>
-          <stop offset="100%" stop-color="#8ab8ee" stop-opacity="0.85"/>
-        </radialGradient>
-        <radialGradient id="ps-${id}" cx="45%" cy="25%" r="55%" fx="40%" fy="15%">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
-          <stop offset="60%" stop-color="#ffffff" stop-opacity="0.2"/>
-          <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-        </radialGradient>
-        <radialGradient id="pg-${id}" cx="55%" cy="80%" r="40%">
-          <stop offset="0%" stop-color="#b8d8f8" stop-opacity="0.6"/>
-          <stop offset="100%" stop-color="#b8d8f8" stop-opacity="0"/>
-        </radialGradient>
-        <filter id="pf-${id}"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="rgba(100,160,240,0.35)"/></filter>
-        <clipPath id="pc-${id}"><rect x="2" y="2" width="92" height="44" rx="22" ry="22"/></clipPath>
-      </defs>
-      <rect x="2" y="2" width="92" height="44" rx="22" ry="22" fill="url(#pb-${id})" filter="url(#pf-${id})"/>
-      <rect x="2" y="2" width="92" height="44" rx="22" ry="22" fill="none" stroke="rgba(160,200,255,0.6)" stroke-width="1.5" clip-path="url(#pc-${id})"/>
-      <ellipse cx="48" cy="13" rx="28" ry="8" fill="url(#ps-${id})" clip-path="url(#pc-${id})"/>
-      <ellipse cx="52" cy="36" rx="20" ry="6" fill="url(#pg-${id})" clip-path="url(#pc-${id})"/>
-    </svg>`
-  }
+
+  /* 1. Oval shiny white */
+  { id: 'oval-shiny',
+    big:   (u) => pillOvalShiny(96, 48, u, false),
+    thumb: (u) => pillOvalShiny(44, 22, u, true) },
+
+  /* 2. Round plain tablet */
+  { id: 'round-plain',
+    big:   (u) => pillRound(60, 60, u, false),
+    thumb: (u) => pillRound(28, 28, u, true) },
+
+  /* 3. Red/white capsule */
+  { id: 'capsule-rw',
+    big:   (u) => pillCapsule(96, 44, u, '#ff4444', '#ffffff', false),
+    thumb: (u) => pillCapsule(44, 20, u, '#ff4444', '#ffffff', true) },
+
+  /* 4. Blue/white capsule */
+  { id: 'capsule-bw',
+    big:   (u) => pillCapsule(96, 44, u, '#2979ff', '#ffffff', false),
+    thumb: (u) => pillCapsule(44, 20, u, '#2979ff', '#ffffff', true) },
+
+  /* 5. Liquid gel (blue tint) */
+  { id: 'gel-blue',
+    big:   (u) => pillGel(96, 44, u, '#8ab8ee', '#c8dff8', false),
+    thumb: (u) => pillGel(44, 20, u, '#8ab8ee', '#c8dff8', true) },
+
+  /* 6. Liquid gel (pink) */
+  { id: 'gel-pink',
+    big:   (u) => pillGel(96, 44, u, '#f48fb1', '#fce4ec', false),
+    thumb: (u) => pillGel(44, 20, u, '#f48fb1', '#fce4ec', true) },
+
+  /* 7. Yellow oblong */
+  { id: 'oblong-yellow',
+    big:   (u) => pillOblong(96, 44, u, '#ffe066', '#ffca28', false),
+    thumb: (u) => pillOblong(44, 20, u, '#ffe066', '#ffca28', true) },
+
+  /* 8. Orange oval */
+  { id: 'oval-orange',
+    big:   (u) => pillOvalColor(96, 44, u, '#ff8c00', '#ffd580', false),
+    thumb: (u) => pillOvalColor(44, 20, u, '#ff8c00', '#ffd580', true) },
 ];
 
+/* ─── SVG builders ─── */
+
+function pillOvalShiny(w, h, id, small) {
+  const sd = small ? 2 : 3;
+  return `<svg width="${w}" height="${h}" viewBox="0 0 96 48" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="pb${id}" cx="50%" cy="40%" r="55%" fx="50%" fy="30%">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="60%" stop-color="#e8e8ec"/>
+        <stop offset="100%" stop-color="#c8c8d0"/>
+      </radialGradient>
+      <radialGradient id="ps${id}" cx="50%" cy="20%" r="60%" fx="50%" fy="10%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="pf${id}"><feDropShadow dx="0" dy="${sd}" stdDeviation="${sd}" flood-color="rgba(0,0,0,0.28)"/></filter>
+      <clipPath id="pc${id}"><rect x="2" y="2" width="92" height="44" rx="22" ry="22"/></clipPath>
+    </defs>
+    <rect x="2" y="2" width="92" height="44" rx="22" ry="22" fill="url(#pb${id})" filter="url(#pf${id})"/>
+    <line x1="48" y1="5" x2="48" y2="43" stroke="#b0b0ba" stroke-width="1" clip-path="url(#pc${id})"/>
+    <ellipse cx="48" cy="14" rx="30" ry="9" fill="url(#ps${id})" clip-path="url(#pc${id})"/>
+  </svg>`;
+}
+
+function pillRound(w, h, id, small) {
+  const sd = small ? 2 : 3;
+  return `<svg width="${w}" height="${h}" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="pb${id}" cx="42%" cy="35%" r="58%">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="70%" stop-color="#ebebef"/>
+        <stop offset="100%" stop-color="#d0d0d8"/>
+      </radialGradient>
+      <filter id="pf${id}"><feDropShadow dx="0" dy="${sd}" stdDeviation="${sd}" flood-color="rgba(0,0,0,0.25)"/></filter>
+      <clipPath id="pc${id}"><circle cx="32" cy="32" r="29"/></clipPath>
+    </defs>
+    <circle cx="32" cy="32" r="29" fill="url(#pb${id})" filter="url(#pf${id})"/>
+    <line x1="32" y1="6" x2="32" y2="58" stroke="#c0c0c8" stroke-width="1.2" clip-path="url(#pc${id})"/>
+    <ellipse cx="32" cy="18" rx="18" ry="8" fill="rgba(255,255,255,0.6)" clip-path="url(#pc${id})"/>
+  </svg>`;
+}
+
+function pillCapsule(w, h, id, colorL, colorR, small) {
+  const sd = small ? 2 : 3;
+  return `<svg width="${w}" height="${h}" viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="pbl${id}" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="${colorL}" stop-opacity="0.85"/>
+        <stop offset="100%" stop-color="${colorL}"/>
+      </linearGradient>
+      <linearGradient id="pbr${id}" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="${colorR}"/>
+        <stop offset="100%" stop-color="#ddddee"/>
+      </linearGradient>
+      <filter id="pf${id}"><feDropShadow dx="0" dy="${sd}" stdDeviation="${sd}" flood-color="rgba(0,0,0,0.28)"/></filter>
+      <clipPath id="pc${id}"><rect x="2" y="2" width="96" height="40" rx="20" ry="20"/></clipPath>
+    </defs>
+    <rect x="2" y="2" width="96" height="40" rx="20" ry="20" fill="url(#pbl${id})" filter="url(#pf${id})"/>
+    <rect x="50" y="2" width="48" height="40" fill="url(#pbr${id})" clip-path="url(#pc${id})"/>
+    <line x1="50" y1="2" x2="50" y2="42" stroke="rgba(0,0,0,0.1)" stroke-width="1"/>
+    <ellipse cx="26" cy="13" rx="16" ry="6" fill="rgba(255,255,255,0.3)" clip-path="url(#pc${id})"/>
+    <ellipse cx="74" cy="13" rx="16" ry="6" fill="rgba(255,255,255,0.55)" clip-path="url(#pc${id})"/>
+  </svg>`;
+}
+
+function pillGel(w, h, id, colorDark, colorLight, small) {
+  const sd = small ? 2 : 4;
+  return `<svg width="${w}" height="${h}" viewBox="0 0 96 44" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="pb${id}" cx="50%" cy="50%" r="55%" fx="40%" fy="30%">
+        <stop offset="0%" stop-color="${colorLight}" stop-opacity="0.95"/>
+        <stop offset="60%" stop-color="${colorLight}" stop-opacity="0.85"/>
+        <stop offset="100%" stop-color="${colorDark}" stop-opacity="0.9"/>
+      </radialGradient>
+      <radialGradient id="ps${id}" cx="45%" cy="22%" r="55%" fx="40%" fy="12%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88"/>
+        <stop offset="70%" stop-color="#ffffff" stop-opacity="0.15"/>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="pf${id}"><feDropShadow dx="0" dy="${sd}" stdDeviation="${sd}" flood-color="${colorDark}55"/></filter>
+      <clipPath id="pc${id}"><rect x="2" y="2" width="92" height="40" rx="20" ry="20"/></clipPath>
+    </defs>
+    <rect x="2" y="2" width="92" height="40" rx="20" ry="20" fill="url(#pb${id})" filter="url(#pf${id})"/>
+    <rect x="2" y="2" width="92" height="40" rx="20" ry="20" fill="none" stroke="${colorDark}" stroke-opacity="0.4" stroke-width="1.2" clip-path="url(#pc${id})"/>
+    <ellipse cx="48" cy="12" rx="28" ry="7" fill="url(#ps${id})" clip-path="url(#pc${id})"/>
+  </svg>`;
+}
+
+function pillOblong(w, h, id, colorTop, colorBot, small) {
+  const sd = small ? 2 : 3;
+  return `<svg width="${w}" height="${h}" viewBox="0 0 110 44" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="pb${id}" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="${colorTop}"/>
+        <stop offset="100%" stop-color="${colorBot}"/>
+      </linearGradient>
+      <filter id="pf${id}"><feDropShadow dx="0" dy="${sd}" stdDeviation="${sd}" flood-color="rgba(0,0,0,0.22)"/></filter>
+      <clipPath id="pc${id}"><rect x="2" y="2" width="106" height="40" rx="20" ry="20"/></clipPath>
+    </defs>
+    <rect x="2" y="2" width="106" height="40" rx="20" ry="20" fill="url(#pb${id})" filter="url(#pf${id})"/>
+    <line x1="55" y1="4" x2="55" y2="40" stroke="rgba(0,0,0,0.12)" stroke-width="1" clip-path="url(#pc${id})"/>
+    <ellipse cx="55" cy="12" rx="38" ry="7" fill="rgba(255,255,255,0.45)" clip-path="url(#pc${id})"/>
+  </svg>`;
+}
+
+function pillOvalColor(w, h, id, colorDark, colorLight, small) {
+  const sd = small ? 2 : 3;
+  return `<svg width="${w}" height="${h}" viewBox="0 0 96 44" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="pb${id}" cx="50%" cy="40%" r="55%" fx="50%" fy="25%">
+        <stop offset="0%" stop-color="${colorLight}"/>
+        <stop offset="100%" stop-color="${colorDark}"/>
+      </radialGradient>
+      <radialGradient id="ps${id}" cx="50%" cy="18%" r="55%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.75"/>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="pf${id}"><feDropShadow dx="0" dy="${sd}" stdDeviation="${sd}" flood-color="rgba(0,0,0,0.25)"/></filter>
+      <clipPath id="pc${id}"><rect x="2" y="2" width="92" height="40" rx="20" ry="20"/></clipPath>
+    </defs>
+    <rect x="2" y="2" width="92" height="40" rx="20" ry="20" fill="url(#pb${id})" filter="url(#pf${id})"/>
+    <ellipse cx="48" cy="13" rx="28" ry="7" fill="url(#ps${id})" clip-path="url(#pc${id})"/>
+  </svg>`;
+}
+
+/* ─── State ─── */
 let currentStyle = localStorage.getItem(STYLE_KEY) || 'oval-shiny';
 
-function getStyleDef(id) {
-  return PILL_STYLES.find(s => s.id === id) || PILL_STYLES[0];
-}
+function getStyleDef(id) { return PILL_STYLES.find(s => s.id === id) || PILL_STYLES[0]; }
 
 function applyStyle(styleId) {
   currentStyle = styleId;
   localStorage.setItem(STYLE_KEY, styleId);
   const def = getStyleDef(styleId);
-  document.getElementById('pill-icon-display').innerHTML = def.svg(96, 56, 'main');
-  document.getElementById('style-btn-label').textContent = def.name;
-  refreshStyleOptions();
+  document.getElementById('pill-icon-display').innerHTML = def.big('main');
+  document.getElementById('style-btn-icon').innerHTML    = def.thumb('btn');
+  refreshStyleGrid();
 }
 
-function refreshStyleOptions() {
-  const container = document.getElementById('style-options');
-  container.innerHTML = PILL_STYLES.map(s => `
-    <div class="style-option ${s.id === currentStyle ? 'selected' : ''}" onclick="applyStyle('${s.id}'); closeStylePicker();">
-      <div class="style-option-preview">${s.svg(68, 34, 'prev-' + s.id)}</div>
-      <div class="style-option-info">
-        <div class="style-option-name">${s.name}</div>
-        <div class="style-option-desc">${s.desc}</div>
-      </div>
-      <span class="style-check">✓</span>
+function refreshStyleGrid() {
+  const grid = document.getElementById('style-grid');
+  grid.innerHTML = PILL_STYLES.map(s => `
+    <div class="style-tile ${s.id === currentStyle ? 'selected' : ''}"
+         onclick="applyStyle('${s.id}'); closeStylePicker();">
+      ${s.thumb('g' + s.id.replace(/-/g,''))}
     </div>`).join('');
 }
 
-function getLog() {
-  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
-  catch { return []; }
-}
+/* ─── Log helpers ─── */
+function getLog() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch { return []; } }
 function saveLog(log) { localStorage.setItem(STORAGE_KEY, JSON.stringify(log)); }
 
 function formatDate(ts) {
-  return new Date(ts).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+  return new Date(ts).toLocaleDateString('en-US', { weekday:'short', month:'short', day:'numeric', year:'numeric' });
 }
 function formatTime(ts) {
-  return new Date(ts).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+  return new Date(ts).toLocaleTimeString('en-US', { hour:'numeric', minute:'2-digit', hour12:true });
 }
 function timeAgo(ts) {
-  const diff = Date.now() - ts;
-  const mins = Math.floor(diff / 60000);
-  const hrs  = Math.floor(mins / 60);
-  const days = Math.floor(hrs / 24);
-  if (mins < 1) return 'just now';
+  const diff = Date.now() - ts, mins = Math.floor(diff/60000),
+        hrs  = Math.floor(mins/60), days = Math.floor(hrs/24);
+  if (mins < 1)  return 'just now';
   if (mins < 60) return `${mins}m ago`;
-  if (hrs < 24) return `${hrs}h ${mins % 60}m ago`;
+  if (hrs  < 24) return `${hrs}h ${mins%60}m ago`;
   return `${days}d ago`;
 }
 
 function updateStatus() {
-  const log = getLog();
-  const el  = document.getElementById('last-taken');
-  const ta  = document.getElementById('time-ago');
+  const log = getLog(), el = document.getElementById('last-taken'), ta = document.getElementById('time-ago');
   if (!log.length) { el.textContent = '—'; ta.textContent = ''; return; }
   el.textContent = formatDate(log[0]) + ' at ' + formatTime(log[0]);
   ta.textContent = timeAgo(log[0]);
 }
 
+/* ─── Confirm ─── */
 function openConfirm()  { document.getElementById('confirm-overlay').classList.add('active'); }
 function closeConfirm() { document.getElementById('confirm-overlay').classList.remove('active'); }
 
 function confirmPill() {
-  const log = getLog();
-  log.unshift(Date.now());
-  saveLog(log);
-  closeConfirm();
-  updateStatus();
-  launchConfetti();
+  const log = getLog(); log.unshift(Date.now()); saveLog(log);
+  closeConfirm(); updateStatus(); launchConfetti();
 }
 
+/* ─── History ─── */
 function openHistory() {
-  const log    = getLog();
-  const list   = document.getElementById('history-list');
-  const recent = log.slice(0, 8);
+  const log = getLog(), list = document.getElementById('history-list'), recent = log.slice(0,8);
   list.innerHTML = recent.length
-    ? recent.map((ts, i) => `
+    ? recent.map((ts,i) => `
         <div class="history-item">
           <div class="history-dot"></div>
           <div class="history-info">
             <div class="history-date">${formatDate(ts)}</div>
             <div class="history-time">${formatTime(ts)}</div>
           </div>
-          <div class="history-index">#${i + 1}</div>
+          <div class="history-index">#${i+1}</div>
         </div>`).join('')
     : '<div class="empty-state">No entries yet.<br>Tap "Pill Taken" to get started.</div>';
   document.getElementById('history-overlay').classList.add('active');
 }
 function closeHistory() { document.getElementById('history-overlay').classList.remove('active'); }
 
-function openStylePicker()  { refreshStyleOptions(); document.getElementById('style-overlay').classList.add('active'); }
+/* ─── Style picker ─── */
+function openStylePicker()  { refreshStyleGrid(); document.getElementById('style-overlay').classList.add('active'); }
 function closeStylePicker() { document.getElementById('style-overlay').classList.remove('active'); }
 
+/* ─── Confetti ─── */
 let confettiFrame = null;
 function launchConfetti() {
-  const canvas = document.getElementById('confetti-canvas');
-  const ctx    = canvas.getContext('2d');
-  canvas.width  = window.innerWidth;
-  canvas.height = window.innerHeight;
-
+  const canvas = document.getElementById('confetti-canvas'), ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth; canvas.height = window.innerHeight;
   const colors = ['#34c759','#007aff','#ff9f0a','#ff375f','#bf5af2','#5ac8fa','#ffd60a','#ffffff'];
-  const pieces = Array.from({ length: 130 }, () => ({
-    x:     Math.random() * canvas.width,
-    y:     -10 - Math.random() * 100,
-    w:     6 + Math.random() * 8,
-    h:     10 + Math.random() * 6,
-    rot:   Math.random() * Math.PI * 2,
-    rotV:  (Math.random() - 0.5) * 0.22,
-    vx:    (Math.random() - 0.5) * 3.5,
-    vy:    2.5 + Math.random() * 4,
-    color: colors[Math.floor(Math.random() * colors.length)],
-    alpha: 1
+  const pieces = Array.from({length:130}, () => ({
+    x: Math.random()*canvas.width, y: -10 - Math.random()*100,
+    w: 6+Math.random()*8, h: 10+Math.random()*6,
+    rot: Math.random()*Math.PI*2, rotV: (Math.random()-0.5)*0.22,
+    vx: (Math.random()-0.5)*3.5, vy: 2.5+Math.random()*4,
+    color: colors[Math.floor(Math.random()*colors.length)], alpha: 1
   }));
-
   const startTime = performance.now();
   if (confettiFrame) cancelAnimationFrame(confettiFrame);
-
   function draw(now) {
     const elapsed = now - startTime;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.clearRect(0,0,canvas.width,canvas.height);
     let alive = false;
     for (const p of pieces) {
-      p.x   += p.vx;
-      p.y   += p.vy;
-      p.vy  += 0.13;
-      p.rot += p.rotV;
-      if (elapsed > 1600) p.alpha = Math.max(0, p.alpha - 0.02);
-      if (p.alpha > 0 && p.y < canvas.height + 20) {
+      p.x+=p.vx; p.y+=p.vy; p.vy+=0.13; p.rot+=p.rotV;
+      if (elapsed>1600) p.alpha = Math.max(0, p.alpha-0.02);
+      if (p.alpha>0 && p.y<canvas.height+20) {
         alive = true;
-        ctx.save();
-        ctx.globalAlpha = p.alpha;
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.rot);
-        ctx.fillStyle = p.color;
-        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-        ctx.restore();
+        ctx.save(); ctx.globalAlpha=p.alpha; ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+        ctx.fillStyle=p.color; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore();
       }
     }
-    if (alive && elapsed < 3800) {
-      confettiFrame = requestAnimationFrame(draw);
-    } else {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-    }
+    if (alive && elapsed<3800) confettiFrame = requestAnimationFrame(draw);
+    else ctx.clearRect(0,0,canvas.width,canvas.height);
   }
   confettiFrame = requestAnimationFrame(draw);
 }
 
-document.getElementById('confirm-overlay').addEventListener('click', e => { if (e.target === e.currentTarget) closeConfirm(); });
-document.getElementById('history-overlay').addEventListener('click', e => { if (e.target === e.currentTarget) closeHistory(); });
-document.getElementById('style-overlay').addEventListener('click',   e => { if (e.target === e.currentTarget) closeStylePicker(); });
+/* ─── Tap-outside to close ─── */
+document.getElementById('confirm-overlay').addEventListener('click', e => { if(e.target===e.currentTarget) closeConfirm(); });
+document.getElementById('history-overlay').addEventListener('click', e => { if(e.target===e.currentTarget) closeHistory(); });
+document.getElementById('style-overlay').addEventListener('click',   e => { if(e.target===e.currentTarget) closeStylePicker(); });
 
+/* ─── Init ─── */
 applyStyle(currentStyle);
 updateStatus();
 setInterval(updateStatus, 60000);
